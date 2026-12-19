@@ -68,3 +68,16 @@ Deploy the contents of `dist/` after a successful production build. No server-si
 ## Verification note
 
 The Stage 2 source changes and project structure have been reviewed. A production build could not be run in this environment because npm dependency installation timed out while reaching the package registry. Run `npm install` and `npm run build` in an environment with npm registry access before deploying. Browser interaction testing and live deployment remain outstanding.
+
+
+## Android installation (PWA)
+
+The project includes a web app manifest, 192px/512px icons, a service worker and an in-app Install control. After deployment over HTTPS, open the site in Chrome on Android, then use the Install control or Chrome menu → Install app / Add to Home screen. The service worker caches the app shell for a basic offline launch; external fonts may not be available offline.
+
+## Backup and recovery safeguards
+
+- Use Backup regularly and store the downloaded JSON file somewhere outside the browser (for example, Google Drive or a computer).
+- Restore validates the file and creates a one-step safety copy of the current browser data before replacing it.
+- Use Undo restore immediately if you imported the wrong backup.
+- Browser storage persistence is requested where supported, but it is not a substitute for exporting backups.
+- The service worker caches app files only; it does not back up or sync personal data.
